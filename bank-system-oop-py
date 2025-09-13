@@ -1,0 +1,57 @@
+class BankACCOUNT:
+    bankName = 'Diamond Banks'
+
+    def __init__(self, name, email, balance=0):
+        self.name = name
+        self.email = email
+        self.balance = balance
+
+    def deposit(self):
+        try:
+            moneyAmount = float(input('Enter amount to deposit: '))
+            if moneyAmount <= 0:
+                print('Cannot deposit an amount less than or equal to zero.')
+            else:
+                self.balance += moneyAmount
+                print(f'{moneyAmount} added to balance. New balance is: {self.balance}')
+        except ValueError:
+            print('Please enter digits only.')
+
+    def withdraw(self):
+        try:
+            withdrawalAmount = float(input('Enter amount to withdraw: '))
+            if withdrawalAmount <= 0:
+                print('Cannot withdraw that amount.')
+            elif withdrawalAmount > self.balance:
+                print('Insufficient funds.')
+            else:
+                self.balance -= withdrawalAmount
+                print(f'{withdrawalAmount} deducted from balance. New balance is: {self.balance}')
+        except ValueError:
+            print('Please enter digits only.')
+
+    def balanceCheck(self):
+        print(f'Current balance is: {self.balance}')
+
+    def stringManipulation(self):
+        combined = 'NOT'.join([self.name, self.email])
+        print(f'Combined string: {combined}')
+        return combined
+
+    @classmethod
+    def bankNameChange(cls, newBankName='MuzanLTD'):
+        cls.bankName = newBankName
+        print(f'Bank name changed to: {cls.bankName}')
+
+    def __str__(self):
+        return f'Account Holder: {self.name}\nEmail: {self.email}\nBalance: {self.balance}\nBank: {self.bankName}'
+
+# Code Using
+p1 = BankACCOUNT('Muzan Kibutsuji', 'muzan@example.com')
+print(p1)
+p1.deposit()
+p1.withdraw()
+p1.balanceCheck()
+p1.stringManipulation()
+BankACCOUNT.bankNameChange('Infinity Bank')
+print(p1)
